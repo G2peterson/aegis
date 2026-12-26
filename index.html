@@ -1,0 +1,346 @@
+None selected 
+
+Skip to content
+Using Gmail with screen readers
+in:sent 
+Enable desktop notifications for Gmail.
+   OK  No thanks
+Conversations
+1% of 15 GB used
+Terms · Privacy · Program Policies
+Last account activity: in 1 minute
+Currently being used in 2 other locations · Details
+index.html
+100%
+This file was shared with you. Avoid entering sensitive info or clicking links you do not recognize.
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aegis 1.0</title><meta name="robots" content="noindex"><meta name="theme-color" content="#07090d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<style>
+:root{--bg:#07090d;--card:#12161d;--line:#2b3340;--ink:#f3f6fa;--dim:#b4bfcd;--blue:#3aa0ff;--gold:#e8b84a;--red:#ff7a70;--ok:#58d68d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:104px}
+main,header{max-width:1100px;margin:auto;padding:0 16px}header{padding-top:18px}h1{font-size:30px;margin:0;letter-spacing:.02em}h1 span{color:var(--blue)}
+h2{font-size:22px;margin:30px 0 10px}p{margin:8px 0}.dim{color:var(--dim)}
+button,.btn{font:inherit;font-weight:600;font-size:18px;line-height:1.2;min-height:52px;padding:12px 18px;border-radius:10px;border:2px solid var(--line);background:#1a202a;color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.pick:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.pick{display:block;text-align:center;background:var(--blue);border-color:var(--blue);color:#04111f;font-size:22px;padding:22px;margin:16px 0;border-radius:12px;font-weight:700;cursor:pointer;position:relative}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.big{font-size:22px;font-weight:700}.bad{color:var(--red)}.good{color:var(--ok)}.warn{color:var(--gold)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}
+progress{width:100%;height:16px;accent-color:var(--blue)}
+.upcs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}.upcs .box{margin:0}
+.num{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}.tabs button{white-space:nowrap;padding:10px 14px;min-height:48px}.tabs [aria-pressed=true]{background:var(--ink);color:#07090d;border-color:var(--ink)}
+#list{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start}
+.pic{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden}.pic.right{border-color:var(--ok)}.pic.problem{border-color:var(--red)}.pic.skip{opacity:.62}
+.pic .im{display:block;width:100%;padding:0;border:0;border-radius:0;background:#000;min-height:0}.pic img{display:block;width:100%;max-height:420px;object-fit:contain}
+.pic .in{padding:12px 14px 14px}.id{font-size:22px;font-weight:700}.fn{overflow-wrap:anywhere;font-size:16px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.acts button{padding:10px 6px}.acts [data-m=skip]{grid-column:1/3}
+.acts [aria-pressed=true][data-m=right]{background:var(--ok);border-color:var(--ok);color:#04120a}.acts [aria-pressed=true][data-m=problem]{background:var(--red);border-color:var(--red);color:#1c0503}.acts [aria-pressed=true][data-m=skip]{background:var(--dim);border-color:var(--dim);color:#0b0e13}
+input[type=text],textarea{width:100%;font:inherit;background:#07090d;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:12px;margin-top:6px}label.f{display:block;margin-top:12px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#0c1016;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}#bar button{flex:1;max-width:340px}#bar .p{background:var(--blue);border-color:var(--blue);color:#04111f}
+dialog{border:0;padding:0;background:#000;color:var(--ink);max-width:100vw;max-height:100dvh;width:100vw;height:100dvh}#zoomw{overflow:auto;width:100%;height:calc(100% - 74px)}#zoomw img{display:block;width:100%}#zoomb{display:flex;gap:10px;padding:10px;height:74px}#zoomb button{flex:1}
+#rep{padding:18px;background:var(--card);overflow:auto}#rep textarea{height:55dvh;font:16px/1.4 ui-monospace,Consolas,monospace}#rep>div{max-width:900px;margin:auto}#rep button{margin:12px 8px 0 0}
+[hidden]{display:none!important}ul{padding-left:22px;margin:8px 0}summary{cursor:pointer;padding:8px 0;font-weight:600}
+</style></head><body>
+<header><h1><span>Aegis</span> 1.0</h1><p class="dim">Opens the pictures, scans the labels, checks them against the Excel files. Everything stays on this device.</p></header>
+<main>
+<label class="pick">Pick the files from the email<input id="files" type="file" multiple></label>
+<div id="start" class="box"><p class="big">How to use it</p><ol><li>In Gmail, download every attachment.</li><li>Tap the blue button and pick them all: .rar, .zip, Excel, and pictures.</li><li>Go picture by picture. Tap Looks right, Problem, or Not needed.</li></ol><p><b>Aegis reads barcodes, not words.</b> You still check prices, colors, sizes, spelling, and finish.</p></div>
+<div id="busy" class="box" hidden role="status"><p class="big" id="busyt"></p><progress id="prog" max="1" value="0"></progress></div>
+<section id="sum" hidden><h2>What came in</h2><div id="counts" class="box"></div><h2>Barcodes against the Excel</h2><div id="upcs" class="upcs"></div><div id="xl"></div></section>
+<section id="pics" hidden><h2>Pictures</h2><div class="tabs" id="tabs"></div><div id="list"></div></section>
+</main>
+<div id="bar" hidden><button class="p" id="mkrep">Report for Gage</button><button id="save">Save pictures (.zip)</button></div>
+<dialog id="zoom"><div id="zoomw"><img alt=""></div><div id="zoomb"><button id="zi">Bigger</button><button id="zo">Smaller</button><button id="zc">Close</button></div></dialog>
+<dialog id="rep"><div><p class="big">BLUE working report</p><p class="dim">Copy this and paste it to Gage. It has customer details in it, so keep it off GitHub.</p><textarea id="rept" aria-label="Report text"></textarea><button id="cp">Copy</button><button id="rc">Close</button><p id="cpm" role="status"></p></div></dialog>
+<script id="engine">/* Aegis engine: opens .rar/.zip/.xlsx and reads EAN-13/UPC-A barcodes. No outside code, no network. */
+const CRC_T=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
+function crc32(d){let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=CRC_T[(c^d[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+const u16=(d,p)=>d[p]|d[p+1]<<8, u32=(d,p)=>(d[p]|d[p+1]<<8|d[p+2]<<16|d[p+3]<<24)>>>0;
+
+class Bits{constructor(d){this.d=d;this.p=0}
+ peek16(){const b=this.p>>3,d=this.d;return(((d[b]||0)<<16|(d[b+1]||0)<<8|(d[b+2]||0))>>(8-(this.p&7)))&0xFFFF}
+ get(n){let r=0;while(n>16){r=r*65536+this.peek16();this.p+=16;n-=16}if(n){r=r*Math.pow(2,n)+(this.peek16()>>(16-n));this.p+=n}return r}
+ align(){this.p=(this.p+7)&~7}
+ over(){return(this.p>>3)>this.d.length+4}}
+function huff(len,from,n){const cnt=new Int32Array(16);for(let i=0;i<n;i++)cnt[len[from+i]]++;cnt[0]=0;
+ const lim=new Int32Array(17),pos=new Int32Array(16);let code=0;
+ for(let i=1;i<16;i++){code+=cnt[i];lim[i]=code<<(16-i);code<<=1;pos[i]=pos[i-1]+cnt[i-1]}
+ const off=pos.slice(),sym=new Uint16Array(n);for(let i=0;i<n;i++){const l=len[from+i];if(l)sym[off[l]++]=i}
+ return{lim,pos,sym,n}}
+function dec(b,h){const v=b.peek16();let l=1;while(l<15&&v>=h.lim[l])l++;b.p+=l;const i=h.pos[l]+((v-h.lim[l-1])>>(16-l));return i<h.n&&i>=0?h.sym[i]:0}
+function preTable(b){const L=new Uint8Array(20);for(let i=0;i<20;){const v=b.get(4);if(v===15){const z=b.get(4);if(!z)L[i++]=15;else for(let k=z+2;k--&&i<20;)L[i++]=0}else L[i++]=v}return huff(L,0,20)}
+function readLens(b,pre,L,n,delta){for(let i=0;i<n;){const s=dec(b,pre);
+  if(s<16){L[i]=delta?(L[i]+s)&15:s;i++}
+  else{let c=(s===16||s===18)?b.get(3)+3:b.get(7)+11;const v=s<18?(i?L[i-1]:0):0;while(c--&&i<n)L[i++]=v}
+  if(b.over())throw Error('file is cut short')}}
+
+/* RAR 5 */
+function unpack5(src,size,st,solid){
+ if(!solid||!st.o){st.old=[0,0,0,0];st.last=0;st.t=null;st.o=null}
+ const past=solid&&st.o?st.o:new Uint8Array(0),o=new Uint8Array(past.length+size);o.set(past);const base=past.length,end=o.length;let w=base;
+ const old=st.old,filters=[];let p=0;
+ const slen=(b,s)=>{if(s<8)return 2+s;const n=(s>>2)-1;return 2+((4|(s&3))<<n)+b.get(n)};
+ const copy=(len,dist)=>{if(dist>w||dist<=0)throw Error('damaged data');while(len--&&w<end){o[w]=o[w-dist];w++}};
+ for(;;){
+  if(p>=src.length)break;
+  const fl=src[p],nb=((fl>>3)&3)+1;let bs=0;for(let i=0;i<nb;i++)bs+=src[p+2+i]*Math.pow(256,i);p+=2+nb;
+  const b=new Bits(src.subarray(p,p+bs)),endBit=(bs-1)*8+(fl&7)+1;
+  if(fl&0x80){const L=new Uint8Array(430);readLens(b,preTable(b),L,430,false);st.t=[huff(L,0,306),huff(L,306,64),huff(L,370,16),huff(L,386,44)]}
+  if(!st.t)throw Error('damaged data');const[LD,DD,LDD,RD]=st.t;
+  while(b.p<endBit&&w<=end){const s=dec(b,LD);
+   if(s<256){if(w<end)o[w++]=s;continue}
+   if(s>=262){let len=slen(b,s-262),ds=dec(b,DD),dist=1;
+    if(ds<4)dist+=ds;else{const n=(ds>>1)-1;dist+=(2|(ds&1))*Math.pow(2,n);if(n>=4){if(n>4)dist+=b.get(n-4)*16;dist+=dec(b,LDD)}else dist+=b.get(n)}
+    if(dist>0x100){len++;if(dist>0x2000){len++;if(dist>0x40000)len++}}
+    old.unshift(dist);old.length=4;st.last=len;copy(len,dist);continue}
+   if(s===256){const rd=()=>{const n=b.get(2)+1;let v=0;for(let i=0;i<n;i++)v+=b.get(8)*Math.pow(256,i);return v};
+    const f={s:w+rd(),l:rd(),t:b.get(3)};if(f.t===0)f.c=b.get(5)+1;filters.push(f);continue}
+   if(s===257){if(st.last)copy(st.last,old[0]);continue}
+   const k=s-258,dist=old[k];old.splice(k,1);old.unshift(dist);const len=slen(b,dec(b,RD));st.last=len;copy(len,dist)}
+  p+=bs;if(fl&0x40)break}
+ if(w!==end)throw Error('file is cut short');
+ st.o=o;const out=o.slice(base);
+ for(const f of filters){const s=f.s-base;if(f.t===0){const src2=out.slice(s,s+f.l);let q=0;for(let c=0;c<f.c;c++){let prev=0;for(let i=c;i<f.l;i+=f.c)out[s+i]=prev=(prev-src2[q++])&255}}
+  else if(f.t===1||f.t===2){for(let i=0;i+4<f.l;){const x=out[s+i++];if(x===0xE8||(f.t===2&&x===0xE9)){const off=(i+s)%0x1000000,a=u32(out,s+i);let v=null;if(a>=0x80000000){if(((a+off)>>>0)<0x80000000)v=(a+0x1000000)>>>0}else if(a<0x1000000)v=(a-off)>>>0;if(v!==null){out[s+i]=v;out[s+i+1]=v>>>8;out[s+i+2]=v>>>16;out[s+i+3]=v>>>24}i+=4}}}
+  else throw Error('uses a RAR feature Aegis does not support')}
+ return out}
+
+/* RAR 2.9-4 */
+const L4=[0,1,2,3,4,5,6,7,8,10,12,14,16,20,24,28,32,40,48,56,64,80,96,112,128,160,192,224],LB4=[0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5];
+const SD=[0,4,8,16,32,64,128,192],SDB=[2,2,3,4,5,6,6,6],DD4=[],DB4=[];{let d=0;[4,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,14,0,12].forEach((c,i)=>{for(;c--;){DD4.push(d);DB4.push(i);d+=2**i}})}
+function unpack29(src,size,st,solid){
+ if(!solid||!st.o){st.old=[0,0,0,0];st.last=0;st.ld=0;st.L=new Uint8Array(404);st.t=null;st.o=null}
+ const past=solid&&st.o?st.o:new Uint8Array(0),o=new Uint8Array(past.length+size);o.set(past);const end=o.length,b=new Bits(src),old=st.old;let w=past.length,low=0,rep=0;
+ const tables=()=>{b.align();if(b.get(1))throw Error('uses RAR text compression, which Aegis cannot open yet');if(!b.get(1))st.L.fill(0);low=rep=0;readLens(b,preTable(b),st.L,404,true);st.t=[huff(st.L,0,299),huff(st.L,299,60),huff(st.L,359,17),huff(st.L,376,28)]};
+ const copy=(len,dist)=>{if(dist>w||dist<=0)throw Error('damaged data');while(len--&&w<end){o[w]=o[w-dist];w++}};
+ if(!st.t)tables();
+ while(w<end){if(b.over())throw Error('file is cut short');const[LD,DD,LDD,RD]=st.t;let s=dec(b,LD);
+  if(s<256){o[w++]=s;continue}
+  if(s>=271){s-=271;let len=L4[s]+3+b.get(LB4[s]);const n=dec(b,DD);let dist=DD4[n]+1,q=DB4[n];
+   if(q){if(n>9){if(q>4)dist+=b.get(q-4)*16;if(rep){rep--;dist+=low}else{const l=dec(b,LDD);if(l===16){rep=15;dist+=low}else{dist+=l;low=l}}}else dist+=b.get(q)}
+   if(dist>=0x2000){len++;if(dist>=0x40000)len++}old.unshift(dist);old.length=4;st.last=len;st.ld=dist;copy(len,dist);continue}
+  if(s===256){if(b.get(1)){tables();continue}if(b.get(1))st.t=null;break}
+  if(s===257)throw Error('uses a RAR feature Aegis does not support');
+  if(s===258){if(st.last)copy(st.last,st.ld);continue}
+  if(s<263){const k=s-259,dist=old[k];old.splice(k,1);old.unshift(dist);const l=dec(b,RD),len=L4[l]+2+b.get(LB4[l]);st.last=len;st.ld=dist;copy(len,dist);continue}
+  s-=263;const dist=SD[s]+1+b.get(SDB[s]);old.unshift(dist);old.length=4;st.last=2;st.ld=dist;copy(2,dist)}
+ if(w!==end)throw Error('file is cut short');
+ st.o=o;return o.slice(past.length)}
+function name4(d,fl){let z=d.indexOf(0);if(!(fl&0x200)||z<0){const raw=z>=0?d.subarray(0,z):d;try{return new TextDecoder('utf-8',{fatal:true}).decode(raw)}catch{try{return new TextDecoder('gbk').decode(raw)}catch{return'picture'}}}
+ const a=d.subarray(0,z),e=d.subarray(z+1);let i=1,hi=e[0]<<8,out='',pos=0,f=0,fb=0;
+ while(i<e.length){if(!fb){f=e[i++];fb=8}fb-=2;const m=(f>>fb)&3;if(m===0){out+=String.fromCharCode(e[i++]);pos++}else if(m===1){out+=String.fromCharCode(hi|e[i++]);pos++}else if(m===2){out+=String.fromCharCode(e[i]|e[i+1]<<8);i+=2;pos++}else{let n=e[i++];if(n&128){const c=e[i++];for(n=(n&127)+2;n--;pos++)out+=String.fromCharCode(hi|((a[pos]+c)&255))}else for(n+=2;n--;pos++)out+=String.fromCharCode(a[pos])}}
+ return out}
+function openRar(d){const out=[];const st={};
+ if(d[6]===1){let p=8;const vint=()=>{let r=0,m=1,x;do{x=d[p++];r+=(x&127)*m;m*=128}while(x&128&&p<d.length);return r};
+  while(p<d.length-6){p+=4;const hs=vint(),h0=p,type=vint(),fl=vint(),ex=fl&1?vint():0,ds=fl&2?vint():0,data=h0+hs;
+   if(type===4)throw Error('has a password on it');if(type===5)break;
+   if(type===2){const ff=vint(),us=vint();vint();if(ff&2)p+=4;let crc=null;if(ff&4){crc=u32(d,p);p+=4}const ci=vint();vint();const nl=vint(),name=new TextDecoder().decode(d.subarray(p,p+nl));
+    if(!(ff&1)){const e={name,size:us};try{if(fl&0x18)throw Error('is split across several .rar parts');let enc=false;if(ex){let q=data-ex;const save=p;p=q;while(p<data){const s=vint(),n=p,t=vint();if(t===1)enc=true;p=n+s}p=save}if(enc)throw Error('has a password on it');
+      const src=d.subarray(data,data+ds),m=(ci>>7)&7;if((ci&63)>0&&m)throw Error('uses a newer RAR version than Aegis knows');e.data=m?unpack5(src,us,st,!!(ci&64)):src.slice();if(crc!==null&&crc32(e.data)!==crc)throw Error('came out damaged (check code does not match)')}catch(x){e.error=x.message;delete e.data}out.push(e)}}
+   p=data+ds}
+  return out}
+ let p=7;while(p+7<=d.length){const t=d[p+2],fl=u16(d,p+3),hs=u16(d,p+5);let add=(fl&0x8000||t===0x74)?u32(d,p+7):0;
+  if(hs<7)throw Error('is damaged');if(t===0x73&&fl&0x80)throw Error('has a password on it');if(t===0x7b)break;
+  if(t===0x74){let q=p+32;const us=u32(d,p+11),crc=u32(d,p+16),ver=d[p+24],m=d[p+25],nl=u16(d,p+26);if(fl&0x100){add+=u32(d,p+32)*2**32;q+=8}const name=name4(d.subarray(q,q+nl),fl).replace(/\\/g,'/');
+   if((fl&0xe0)!==0xe0){const e={name,size:us};try{if(fl&3)throw Error('is split across several .rar parts');if(fl&4)throw Error('has a password on it');const src=d.subarray(p+hs,p+hs+add);
+     if(m===0x30)e.data=src.slice();else if(ver>=29)e.data=unpack29(src,us,st,!!(fl&0x10));else throw Error('uses a very old RAR version');if(crc32(e.data)!==crc)throw Error('came out damaged (check code does not match)')}catch(x){e.error=x.message;delete e.data}out.push(e)}}
+  p+=hs+add}
+ return out}
+
+async function inflate(d){const s=new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw')));return new Uint8Array(await s.arrayBuffer())}
+async function openZip(d){let e=d.length-22;while(e>=0&&u32(d,e)!==0x06054b50)e--;if(e<0)throw Error('is not a complete zip file');
+ let n=u16(d,e+10),p=u32(d,e+16);const out=[];while(n--&&u32(d,p)===0x02014b50){const fl=u16(d,p+8),m=u16(d,p+10),crc=u32(d,p+16),cs=u32(d,p+20),us=u32(d,p+24),nl=u16(d,p+28),xl=u16(d,p+30),cl=u16(d,p+32),lo=u32(d,p+42),raw=d.subarray(p+46,p+46+nl);let name;try{name=new TextDecoder('utf-8',{fatal:true}).decode(raw)}catch{name=new TextDecoder('gbk').decode(raw)}
+  p+=46+nl+xl+cl;if(name.endsWith('/'))continue;const f={name,size:us};try{if(fl&1)throw Error('has a password on it');const s=lo+30+u16(d,lo+26)+u16(d,lo+28),c=d.subarray(s,s+cs);if(m===0)f.data=c.slice();else if(m===8)f.data=await inflate(c);else throw Error('uses an unsupported zip method');if(crc32(f.data)!==crc)throw Error('came out damaged (check code does not match)')}catch(x){f.error=x.message;delete f.data}out.push(f)}
+ return out}
+function makeZip(files){const te=new TextEncoder(),parts=[],cen=[];let off=0;const h=(sig,arr)=>{const a=[sig&255,sig>>8&255,sig>>16&255,sig>>>24];for(const[v,n]of arr)for(let i=0;i<n;i++)a.push(Math.floor(v/2**(8*i))&255);return new Uint8Array(a)};
+ for(const f of files){const nm=te.encode(f.name),c=crc32(f.data),z=f.data.length,common=[[20,2],[0x800,2],[0,2],[0,2],[0x5c21,2],[c,4],[z,4],[z,4],[nm.length,2],[0,2]];const lh=h(0x04034b50,common);parts.push(lh,nm,f.data);cen.push(h(0x02014b50,[[20,2],...common,[0,2],[0,2],[0,2],[0,4],[off,4]]),nm);off+=lh.length+nm.length+z}
+ const cs=cen.reduce((a,b)=>a+b.length,0);return new Blob([...parts,...cen,h(0x06054b50,[[0,2],[0,2],[files.length,2],[files.length,2],[cs,4],[off,4],[0,2]])],{type:'application/zip'})}
+
+/* Barcode reader: fits the picture against ideal bar shapes, so it can read small and soft labels.
+   It never looks at the Excel list. */
+const LC=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'];
+const inv=s=>[...s].map(c=>c==='1'?'0':'1').join(''),rev=s=>[...s].reverse().join('');
+const RC=LC.map(inv),GC=RC.map(rev),PAR=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+const NS=21; // samples per digit
+function tmpl(code,pre,post,sig){const m=pre+code+post,k=pre.length,o=new Float32Array(NS),e=x=>{const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y};let mu=0,q=0;
+ for(let i=0;i<NS;i++){const x=(i+.5)*7/NS;let v=0;for(let j=0;j<m.length;j++)if(m[j]==='1')v+=.5*(e((j-k+1-x)/(sig*1.4142))-e((j-k-x)/(sig*1.4142)));o[i]=v;mu+=v}mu/=NS;for(let i=0;i<NS;i++){o[i]-=mu;q+=o[i]*o[i]}q=Math.sqrt(q);for(let i=0;i<NS;i++)o[i]/=q;return o}
+const TS=[.4,.62,.85].map(s=>({L:LC.map(c=>tmpl(c,'01','01',s)),G:GC.map(c=>tmpl(c,'01','01',s)),R:RC.map(c=>tmpl(c,'10','10',s))}));
+function fitDigits(sig,x0,xc,x1,T){ // x0..x1 outer edges, xc center of middle guard
+ const mL=(xc-x0)/47.5,mR=(x1-xc)/47.5,v=new Float32Array(NS),res=[];
+ const cell=a=>{let mu=0,q=0;for(let i=0;i<NS;i++){const x=a.s+(i+.5)*a.m*7/NS-.5,k=Math.floor(x),f=x-k;const y=k<0||k+1>=sig.length?0:sig[k]*(1-f)+sig[k+1]*f;v[i]=y;mu+=y}mu/=NS;for(let i=0;i<NS;i++){v[i]-=mu;q+=v[i]*v[i]}q=Math.sqrt(q)||1;for(let i=0;i<NS;i++)v[i]/=q};
+ const best=t=>{let b=-9,bi=0,s2=-9;for(let d=0;d<10;d++){let c=0;const q=t[d];for(let i=0;i<NS;i++)c+=q[i]*v[i];if(c>b){s2=b;b=c;bi=d}else if(c>s2)s2=c}return[b,bi,s2]};
+ for(let i=0;i<6;i++){cell({s:x0+(3+7*i)*mL,m:mL});res.push([best(T.L),best(T.G)])}
+ let bs=-99,bf=0;for(let f=0;f<10;f++){let s=0;for(let i=0;i<6;i++)s+=res[i][PAR[f][i]==='G'?1:0][0];if(s>bs){bs=s;bf=f}}
+ const dg=[bf];let sum=bs,mn=9,gap=9;for(let i=0;i<6;i++){const r=res[i][PAR[bf][i]==='G'?1:0];dg.push(r[1]);mn=Math.min(mn,r[0]);gap=Math.min(gap,r[0]-r[2])}
+ for(let i=0;i<6;i++){cell({s:xc+(2.5+7*i)*mR,m:mR});const r=best(T.R);dg.push(r[1]);sum+=r[0];mn=Math.min(mn,r[0]);gap=Math.min(gap,r[0]-r[2])}
+ return{d:dg,avg:sum/12,mn,gap}}
+const okSum=d=>{let s=0;for(let i=0;i<12;i++)s+=d[i]*(i&1?3:1);return(10-s%10)%10===d[12]};
+function validEAN(s){return/^\d{13}$/.test(s)&&okSum([...s].map(Number))}
+function decodeLine(sig,hits,seen,y){const n=sig.length;
+ // local threshold
+ const W=Math.max(9,Math.round(n/40)),lo=new Float32Array(n),hi=new Float32Array(n);
+ for(let i=0;i<n;i+=4){let a=999,b=-999;for(let j=Math.max(0,i-W);j<=Math.min(n-1,i+W);j++){if(sig[j]<a)a=sig[j];if(sig[j]>b)b=sig[j]}for(let k=i;k<i+4&&k<n;k++){lo[k]=a;hi[k]=b}}
+ const edges=[];let dark=false;for(let i=1;i<n;i++){const c=hi[i]-lo[i];if(c<22){if(dark){edges.push(i);dark=false}continue}const t=(hi[i]+lo[i])/2,dk=sig[i]>t; if(dk!==dark){const q=sig[i]-sig[i-1];edges.push(Math.abs(q)>1e-3?i-.5+Math.max(-1,Math.min(0,(t-sig[i])/q))+.5:i);dark=dk}}
+ if(dark)edges.push(n);
+ // edges[2k]=bar start, edges[2k+1]=bar end
+ const B=edges.length>>1;if(B<18)return;
+ for(let a=0;a<B-17;a++){const qz=a?edges[2*a]-edges[2*a-1]:edges[0];
+  for(let z=Math.min(B-1,a+29);z>=a+17;z--){const x0=edges[2*a],x1=edges[2*z+1],m=(x1-x0)/95;if(m<.85||m>14)continue;if(qz<3.2*m)continue;const qr=z+1<B?edges[2*z+2]-x1:n-x1;if(qr<3.2*m)continue;
+   // widest inner bar/space must be <= ~4 modules
+   let ok=true;for(let k=2*a;k<2*z+1&&ok;k++)if(edges[k+1]-edges[k]>5.6*m)ok=false;if(!ok)continue;
+   seen.push([y,x0,x1]);
+   let bb=null;const mid=(x0+x1)/2;
+   for(const T of TS)for(let dc=-3;dc<=3;dc++){const r=fitDigits(sig,x0,mid+dc*.6*m,x1,T);if(!bb||r.avg>bb.avg)bb={...r,T,dc}}
+   if(bb.avg<.8)continue;const c0=mid+bb.dc*.6*m;
+   for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)for(let k=-1;k<=1;k++){const r=fitDigits(sig,x0+i*.25*m,c0+k*.3*m,x1+j*.25*m,bb.T);if(r.avg>bb.avg)bb={...r,T:bb.T,dc:bb.dc}}
+   if(bb.avg>.93&&bb.mn>.72&&bb.gap>.012&&okSum(bb.d))hits.push([bb.d.join(''),bb.avg,y,(x0+x1)/2]);
+  }}}
+function enlarge(g,w,h){const W=w*2,H=h*2,o=new Float32Array(W*H),t=new Float32Array(W*h),k=(a,b,c,d,f)=>b+.5*f*(c-a+f*(2*a-5*b+4*c-d+f*(3*(b-c)+d-a)));
+ for(let y=0;y<h;y++)for(let x=0;x<W;x++){const u=(x+.5)/2-.5,i=Math.floor(u),f=u-i,G=j=>g[y*w+Math.max(0,Math.min(w-1,j))];t[y*W+x]=k(G(i-1),G(i),G(i+1),G(i+2),f)}
+ for(let y=0;y<H;y++){const u=(y+.5)/2-.5,i=Math.floor(u),f=u-i,r=j=>Math.max(0,Math.min(h-1,j))*W,a=r(i-1),b=r(i),c=r(i+1),d=r(i+2);for(let x=0;x<W;x++)o[y*W+x]=Math.max(0,Math.min(255,k(t[a+x],t[b+x],t[c+x],t[d+x],f)))}
+ return[o,W,H]}
+// Softer finder for small or blurry labels: any stretch with dense stripes, ends searched by fit.
+function softSpans(sig){const n=sig.length,out=[];let s=-1,l=-1,ch=0,dir=0,ext=sig[0];
+ const close=()=>{if(s>=0){const len=l-s;if(ch>=30&&len>=78&&ch/len>.09)out.push([s,l+1])}s=-1;ch=0;dir=0};
+ for(let i=1;i<n;i++){const v=sig[i];
+  if(dir>=0){if(v>ext)ext=v;else if(ext-v>10){if(s<0)s=Math.max(0,i-3);ch++;l=i;dir=-1;ext=v;continue}}
+  if(dir<=0){if(v<ext)ext=v;else if(v-ext>10){if(s<0)s=i-1;ch++;l=i;dir=1;ext=v;continue}}
+  if(s>=0&&i-l>Math.max(9,(l-s)*.075))close(),ext=v}
+ close();return out}
+function softDecode(sig,a,b,hits,y){const m0=(b-a)/95;if(m0<.8||m0>5)return;let bb=null;
+ for(const T of[TS[1],TS[2]])for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const x0=a+i*.5*m0,x1=b+j*.5*m0,m=(x1-x0)/95;for(let k=-1;k<=1;k++){const r=fitDigits(sig,x0,(x0+x1)/2+k*.7*m,x1,T);if(!bb||r.avg>bb.avg)bb={...r,T,x0,xc:(x0+x1)/2+k*.7*m,x1}}}
+ if(bb.avg<.72)return;
+ for(const q of[.35,.18]){const c=bb;for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){const x0=c.x0+i*q*m0,x1=c.x1+j*q*m0,xc=c.xc+k*q*m0;for(const T of TS){const r=fitDigits(sig,x0,xc,x1,T);if(r.avg>bb.avg)bb={...r,T,x0,xc,x1}}}}
+ if(bb.avg>.9&&bb.mn>.62&&bb.gap>.008&&okSum(bb.d))hits.push([bb.d.join(''),bb.avg,y,(a+b)/2])}
+function scanGray(g,w,h){let r=scanPass(g,w,h,0,15);
+ if(Math.max(w,h)<=1300){const[a,W,H]=enlarge(g,w,h),q=scanPass(a,W,H,7.5,15);for(const c of q.codes){const o=r.codes.find(x=>x.code===c.code);if(o){o.votes+=c.votes;o.x+=c.x;o.y+=c.y;o.q=Math.max(o.q,c.q)}else r.codes.push(c)}r.stripes+=q.stripes;r.codes.sort((a,b)=>b.votes-a.votes)}
+ const keep=[];for(const c of r.codes){c.x/=c.votes;c.y/=c.votes;if(c.votes<4||c.q<.945)continue;if(keep.some(k=>k.votes>=5*c.votes&&Math.hypot(k.x-c.x,k.y-c.y)<.1))continue;keep.push(c)}
+ r.all=r.codes;r.codes=keep;return r}
+function scanPass(g,w,h,A0,AS){ // g: 0..255 gray. returns {codes:[{code,votes,q}], stripes:bool}
+ const votes=new Map();let stripes=0;const cx=w/2,cy=h/2,D=Math.hypot(w,h);
+ for(let ang=A0;ang<180;ang+=AS){const t=ang*Math.PI/180,c=Math.cos(t),s=Math.sin(t),L=Math.ceil(Math.abs(w*c)+Math.abs(h*s)),H=Math.abs(w*s)+Math.abs(h*c);const seen=[],hits=[],soft=[];
+  for(let y=-H/2+1.5;y<H/2-1;y+=2.5){let sig=new Float32Array(L);let i0=-1,i1=-1;
+   for(let i=0;i<L;i++){const u=i-L/2;let v=0,k=0;for(let o=-1;o<=1;o++){const X=cx+u*c-(y+o)*s,Y=cy+u*s+(y+o)*c,x=Math.floor(X),yy=Math.floor(Y);if(x<0||yy<0||x+1>=w||yy+1>=h)continue;const fx=X-x,fy=Y-yy,p=yy*w+x;v+=(g[p]*(1-fx)+g[p+1]*fx)*(1-fy)+(g[p+w]*(1-fx)+g[p+w+1]*fx)*fy;k++}
+    if(k){sig[i]=255-v/k;if(i0<0)i0=i;i1=i}else sig[i]=0}
+   if(i1-i0<85)continue;sig=sig.subarray(i0,i1+1);
+   for(const p of softSpans(sig))soft.push([y,p[0]+i0,p[1]+i0,sig,p[0],p[1]]);const h1=[],h2=[],n1=sig.length;decodeLine(sig,h1,seen,y);const r=Float32Array.from(sig).reverse();decodeLine(r,h2,[],y);for(const q of h1){q[3]+=i0;hits.push(q)}for(const q of h2){q[3]=n1-q[3]+i0;hits.push(q)}}
+  const good=soft.filter(a=>{let n=0;for(const b of soft)if(a!==b&&Math.abs(a[0]-b[0])<11&&Math.abs(a[1]-b[1])<8&&Math.abs(a[2]-b[2])<8)n++;return n>=3});
+  const every=Math.max(1,Math.ceil(good.length/90));good.forEach((a,i)=>{if(i%every)return;const h1=[];softDecode(a[3],a[4],a[5],h1,a[0]);const r=Float32Array.from(a[3]).reverse(),n=r.length;softDecode(r,n-a[5],n-a[4],h1,a[0]);for(const q of h1){q[3]=(a[1]+a[2])/2;hits.push(q)}});
+  stripes+=good.length;
+  // stripes: several neighbour lines agree on a barcode-like span
+  for(const a of seen){let n=0;for(const b of seen)if(Math.abs(a[0]-b[0])<14&&Math.abs(a[1]-b[1])<6&&Math.abs(a[2]-b[2])<6)n++;if(n>=4){stripes++}}
+  for(const[k,q,yy0,xx]of hits){const o=votes.get(k)||{code:k,votes:0,q:0,x:0,y:0};const u=xx-L/2;o.x+=(cx+u*c-yy0*s)/w;o.y+=(cy+u*s+yy0*c)/h;o.votes++;o.q=Math.max(o.q,q);votes.set(k,o)}}
+ const all=[...votes.values()].sort((a,b)=>b.votes-a.votes);
+ return{codes:all,stripes}}
+</script>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const pics=[],rows=[],problems=[],books=[];let groups=0,tab='all',working=false;
+const isImg=n=>/\.(jpe?g|png|webp|gif|bmp)$/i.test(n),mime=n=>({png:'image/png',webp:'image/webp',gif:'image/gif',bmp:'image/bmp'})[n.split('.').pop().toLowerCase()]||'image/jpeg',base=n=>n.split('/').pop();
+const letter=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
+const load=()=>{try{return JSON.parse(localStorage.getItem('aegis1')||'{}')}catch{return{}}};let marks=load();
+const saveMarks=()=>{try{localStorage.setItem('aegis1',JSON.stringify(marks))}catch{}};
+const busy=(t,v)=>{$('busy').hidden=!t;if(t){$('busyt').textContent=t;v===undefined?$('prog').removeAttribute('value'):$('prog').value=v}},tick=()=>new Promise(r=>setTimeout(r));
+
+/* Excel */
+const digits=v=>{let s=String(v??'').trim();if(/^\d+(\.\d+)?e\+?\d+$/i.test(s))s=Number(s).toFixed(0);s=s.replace(/[\s-]/g,'');if(/^\d{12}$/.test(s))s='0'+s;return/^\d{13}$/.test(s)?s:''};
+async function readXlsx(name,data){const z=await openZip(data),get=n=>{const f=z.find(f=>f.name.toLowerCase()===n.toLowerCase());if(f&&f.error)throw Error(f.error);return f&&new DOMParser().parseFromString(new TextDecoder().decode(f.data),'application/xml')};
+ const tx=e=>[...e.getElementsByTagNameNS('*','t')].filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+ const ss=get('xl/sharedStrings.xml'),S=ss?[...ss.getElementsByTagNameNS('*','si')].map(tx):[];let found=0,report=false;
+ for(const f of z.filter(f=>/^xl\/worksheets\/[^/]+\.xml$/i.test(f.name))){const d=get(f.name);let H=null;
+  for(const r of d.getElementsByTagNameNS('*','row')){const c={};for(const q of r.getElementsByTagNameNS('*','c')){const col=(q.getAttribute('r')||'').replace(/\d/g,''),t=q.getAttribute('t'),v=q.getElementsByTagNameNS('*','v')[0];const x=t==='s'?S[+v?.textContent]:t==='inlineStr'?tx(q):v?.textContent;if(x!=null&&String(x).trim()!=='')c[col]=String(x).trim()}
+   const vals=Object.entries(c);if(vals.some(([,v])=>/^\s*upc/i.test(v))&&vals.length>2){H={};for(const[k,v]of vals){const s=v.replace(/\s+/g,' ').trim();const put=n=>{if(!H[n])H[n]=k};if(/^upc/i.test(s))put('upc');else if(/^model/i.test(s))put('model');else if(/^colou?r ?code/i.test(s))put('code');else if(/colou?r/i.test(s))put('color');else if(/^size/i.test(s))put('size');else if(/^po ?#?$/i.test(s))put('po');else if(/^article/i.test(s))put('art');else if(/price/i.test(s))put('price');else if(/^order/i.test(s))put('ord');else if(/^ready/i.test(s))put('ready')}if(H.ord)report=true;continue}
+   if(!H)continue;const u=digits(c[H.upc]);if(!u){if(c[H.upc]&&/\d{6}/.test(c[H.upc]))problems.push(`${name}: could not read the UPC "${c[H.upc]}"`);continue}
+   found++;const g=k=>H[k]?c[H[k]]||'':'';rows.push({upc:u,model:g('model'),code:g('code'),color:g('color'),size:g('size'),po:g('po').replace(/^0+/,''),art:g('art'),price:g('price'),ord:g('ord'),ready:g('ready'),file:name,report:!!H.ord})}}
+ const media=z.filter(f=>/^xl\/media\//i.test(f.name)&&isImg(f.name));books.push(`${name}: ${found} UPC row${found===1?'':'s'}${report?' (inspection report)':''}${!report&&media.length?`, ${media.length} embedded picture${media.length>1?'s':''} not shown`:''}`);
+ return report?media:[]}
+
+/* Bring files in */
+const tally={said:0,got:0};
+async function addGroup(name,ents){const L=letter(groups++);let n=0;tally.said+=ents.length;for(const e of ents){n++;const id=L+String(n).padStart(2,'0');if(e.error){problems.push(`${id} ${base(e.name)}: ${e.error}`);continue}
+  tally.got++;const crc=crc32(e.data).toString(16)+'-'+e.data.length;pics.push({id,name:base(e.name),from:name,crc,data:e.data,url:URL.createObjectURL(new Blob([e.data],{type:mime(e.name)})),codes:null,stripes:0,mark:marks[crc]||{}})}}
+async function openAny(name,d,depth=0){
+ const sig=[...d.subarray(0,4)].map(x=>x.toString(16).padStart(2,'0')).join('');let ents;
+ if(/\.xls$/i.test(name)||sig==='d0cf11e0')throw Error('is an old-style Excel file. Open it in Excel or Sheets and save it as .xlsx');
+ if(sig==='52617221')ents=openRar(d);else if(sig==='504b0304'){if(/\.xls[xm]$/i.test(name)){const m=await readXlsx(name,d);if(m.length)await addGroup(name,m);return}ents=await openZip(d)}
+ else if(sig==='377abcaf')throw Error('is a .7z file, which Aegis cannot open');else throw Error('is not a file type Aegis knows');
+ ents=ents.filter(e=>!/(^|\/)(__MACOSX|\.)/.test(e.name));const im=ents.filter(e=>isImg(e.name));if(im.length)await addGroup(name,im);
+ for(const e of ents){if(isImg(e.name))continue;if(e.error){problems.push(`${base(e.name)}: ${e.error}`);continue}
+  if(/\.(rar|zip|xls[xm]?)$/i.test(e.name)&&depth<3){try{await openAny(base(e.name),e.data,depth+1)}catch(x){problems.push(`${base(e.name)}: ${x.message}`)}}else problems.push(`${base(e.name)}: not a picture, so it is not shown`)}
+ if(!ents.length)throw Error('is empty')}
+async function take(list){if(working||!list.length)return;working=true;$('start').hidden=true;const loose=[];
+ for(const f of list){busy('Opening '+f.name);await tick();try{const d=new Uint8Array(await f.arrayBuffer());if(isImg(f.name)||/^image\//.test(f.type)&&!/hei[cf]/i.test(f.type))loose.push({name:f.name,data:d,size:d.length});else await openAny(f.name,d)}catch(x){problems.push(`${f.name}: ${x.message}`)}}
+ if(loose.length)await addGroup('loose pictures',loose);
+ draw();try{await scanAll()}finally{busy('');working=false;draw()}}
+
+/* Scan */
+async function gray(p,max){const b=await createImageBitmap(new Blob([p.data],{type:mime(p.name)})),k=Math.min(1,max/Math.max(b.width,b.height)),w=Math.round(b.width*k),h=Math.round(b.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(b,0,0,w,h);const full=Math.max(b.width,b.height);b.close();const d=x.getImageData(0,0,w,h).data,g=new Uint8Array(w*h);for(let i=0;i<g.length;i++)g[i]=(d[4*i]*77+d[4*i+1]*150+d[4*i+2]*29)>>8;return{g,w,h,full,c}}
+let native=null;(async()=>{try{if('BarcodeDetector'in window){const f=await BarcodeDetector.getSupportedFormats(),u=['ean_13','upc_a'].filter(x=>f.includes(x));if(u.length)native=new BarcodeDetector({formats:u})}}catch{}})();
+async function scanAll(){const todo=pics.filter(p=>!p.codes);if(!todo.length)return;const total=todo.length;let done=0,next=0;
+ const src=URL.createObjectURL(new Blob([$('engine').textContent+';onmessage=e=>{const{g,w,h}=e.data;try{const r=scanGray(g,w,h);postMessage({codes:r.codes,stripes:r.stripes})}catch(x){postMessage({err:String(x)})}}'],{type:'text/javascript'}));
+ const one=async()=>{const w=new Worker(src),ask=m=>new Promise((ok,no)=>{w.onmessage=e=>e.data.err?no(Error(e.data.err)):ok(e.data);w.onerror=e=>no(Error(e.message||'scanner stopped'));w.postMessage(m,[m.g.buffer])});
+  while(next<todo.length){const p=todo[next++];try{const a=await gray(p,1600);let nat=[];if(native)try{nat=(await native.detect(a.c)).map(x=>digits(x.rawValue)).filter(x=>x&&validEAN(x))}catch{}
+    let r=await ask({g:a.g,w:a.w,h:a.h});if(!r.codes.length&&a.full>1700){const b=await gray(p,3000);const q=await ask({g:b.g,w:b.w,h:b.h});q.stripes+=r.stripes;r=q}
+    const m=new Map(r.codes.map(c=>[c.code,{code:c.code,own:true,weak:c.votes<10}]));for(const c of nat){const o=m.get(c);if(o){o.two=true;o.weak=false}else m.set(c,{code:c,two:false,weak:false})}p.codes=[...m.values()];p.stripes=/\.xls[xm]$/i.test(p.from)?0:r.stripes}
+   catch(x){p.codes=[];p.broken=true;problems.push(`${p.id}: could not be scanned (${x.message})`)}
+   done++;busy(`Scanning barcodes: ${done} of ${total}`,done/total)}w.terminate()};
+ busy(`Scanning barcodes: 0 of ${total}`,0);await Promise.all(Array.from({length:Math.min(4,Math.max(1,(navigator.hardwareConcurrency||2)-1),total)},one));URL.revokeObjectURL(src)}
+
+/* Judgement */
+const rep=()=>rows.some(r=>r.report)?rows.filter(r=>r.report):rows;
+const known=c=>rep().some(r=>r.upc===c),label=c=>{const r=rep().find(r=>r.upc===c)||rows.find(r=>r.upc===c);return r?[r.model,r.code,r.color].filter(Boolean).join(' '):''};
+function state(p){if(!p.codes)return'wait';if(p.codes.some(c=>!known(c.code))&&rows.length)return'off';if(p.broken||p.codes.some(c=>c.weak&&!known(c.code))&&!phoneOK(p)||!p.codes.length&&p.stripes>=25&&!p.mark.none&&!phoneOK(p))return'look';return p.codes.length?'match':'none'}
+const phoneOK=p=>{const u=digits(p.mark.phone);return!!u&&validEAN(u)&&(!rows.length||known(u))};
+const todo=p=>!p.mark.m||(p.mark.m!=='skip'&&(state(p)==='look'||state(p)==='off'&&p.mark.m!=='problem'));
+function rowNotes(){const out=[];for(const r of rows.filter(r=>r.report)){if(!validEAN(r.upc))out.push(`${r.model} ${r.code}: UPC ${r.upc} in the report is not a valid number`);const ref=rows.filter(q=>!q.report&&q.upc===r.upc),n=s=>s.replace(/\W/g,'').toUpperCase();
+   if(rows.some(q=>!q.report)&&!ref.length)out.push(`${r.model} ${r.code}: UPC ${r.upc} is not in the customer price files`);
+   for(const q of ref){if(n(q.model)!==n(r.model)||q.code.replace(/^0+/,'')!==r.code.replace(/^0+/,''))out.push(`UPC ${r.upc}: report says ${r.model} ${r.code}, ${q.file} says ${q.model} ${q.code}`);if(q.color&&r.color&&n(q.color)!==n(r.color))out.push(`${r.model} ${r.code} color name: report says "${r.color}", ${q.file} says "${q.color.trim()}". Check all three labels.`)}
+   if(r.ord&&r.ready&&+r.ord!==+r.ready)out.push(`${r.model} ${r.code}: ${r.ord} ordered, ${r.ready} ready`)}return[...new Set(out)]}
+
+/* Draw */
+function draw(){$('sum').hidden=$('pics').hidden=$('bar').hidden=!pics.length&&!rows.length&&!problems.length;if($('sum').hidden)return;
+ const C=$('counts');C.replaceChildren(el('p',{className:'big '+(tally.said===tally.got?'good':'bad'),textContent:`${tally.said} pictures in, ${tally.got} opened`}));
+ if(books.length)C.append(el('ul',{},...books.map(b=>el('li',{textContent:b}))));if(problems.length)C.append(el('p',{className:'bad big',textContent:'Did not open or needs a look'}),el('ul',{},...problems.map(b=>el('li',{textContent:b}))));
+ const seen=new Set(),U=$('upcs');U.replaceChildren();for(const r of rep()){if(seen.has(r.upc))continue;seen.add(r.upc);const inn=pics.filter(p=>p.codes?.some(c=>c.code===r.upc)),ph=pics.filter(p=>digits(p.mark.phone)===r.upc&&!inn.includes(p));
+  U.append(el('div',{className:'box'},el('div',{className:'big',textContent:[r.model,r.code].join(' ')}),el('div',{className:'num',textContent:r.upc+(r.po?`   PO ${r.po}`:'')}),el('div',{className:inn.length||ph.length?'good':'bad',textContent:inn.length||ph.length?`Read in ${[...inn.map(p=>p.id),...ph.map(p=>p.id+' (phone)')].join(', ')}`:(working?'Scanning':'NOT SEEN in any picture')})))}
+ if(!rows.length)U.append(el('div',{className:'box',textContent:'No UPC list yet. Add the Excel files so Aegis has something to check against.'}));
+ const nt=rowNotes(),X=$('xl');X.replaceChildren();if(nt.length)X.append(el('div',{className:'box'},el('p',{className:'big warn',textContent:'Excel files that disagree'}),el('ul',{},...nt.map(t=>el('li',{textContent:t})))));
+ tabs();list()}
+const T={all:['All',()=>true],need:['Needs you',todo],look:['Check by phone',p=>['look','off'].includes(state(p))],problem:['Problems',p=>p.mark.m==='problem']};
+function tabs(){$('tabs').replaceChildren(...Object.entries(T).map(([k,[t,f]])=>{const b=el('button',{textContent:`${t} (${pics.filter(f).length})`,onclick(){tab=k;tabs();list()}});b.setAttribute('aria-pressed',tab===k);return b}))}
+function list(){const f=pics.filter(T[tab][1]);$('list').replaceChildren(...(f.length?f.map(card):[el('p',{className:'dim',textContent:'Nothing here.'})]))}
+function verdict(p){const s=state(p),v=el('div');if(s==='wait'){v.textContent='Waiting to scan';return v}
+ for(const c of p.codes){const k=known(c.code);v.append(el('div',{className:'num '+(!rows.length?'':k?(c.weak?'warn':'good'):'bad'),textContent:c.code+(rows.length?(k?`  matches ${label(c.code)}`:rows.some(r=>r.upc===c.code)?`  is ${label(c.code)}, which is not in this inspection`:'  IS NOT IN THE EXCEL'):'')+(c.two&&c.own?' (two scanners agree)':'')+(c.weak&&!known(c.code)?'. Weak read, confirm with your phone':'')}))}
+ if(!p.codes.length)v.append(el('div',{className:s==='look'?'warn':'dim',textContent:s==='look'?'Looks like a barcode here, but it would not read. Scan it with your phone.':'No barcode found'}));return v}
+function card(p){const d=el('article',{className:'pic '+(p.mark.m||'')}),im=el('button',{className:'im',onclick(){zoom(p)}},el('img',{src:p.url,alt:`Picture ${p.id}, ${p.name}`,loading:'lazy'}));im.setAttribute('aria-label','Enlarge picture '+p.id);const vd=el('div');vd.append(verdict(p));
+ const set=()=>{marks[p.crc]=p.mark;saveMarks();d.className='pic '+(p.mark.m||'');vd.replaceChildren(verdict(p));acts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',p.mark.m===b.dataset.m));tabs()};
+ const acts=el('div',{className:'acts'},...[['right','Looks right'],['problem','Problem'],['skip','Not needed']].map(([m,t])=>{const b=el('button',{textContent:t,onclick(){p.mark.m=p.mark.m===m?'':m;set();if(p.mark.m==='problem')det.open=true}});b.dataset.m=m;b.setAttribute('aria-pressed',p.mark.m===m);return b}));
+ const ph=el('input',{type:'text',inputMode:'numeric',value:p.mark.phone||'',placeholder:'13 digits'}),msg=el('div'),chk=()=>{const u=digits(ph.value);msg.className='';msg.textContent='';if(!ph.value)return;if(!u){msg.textContent='Needs 12 or 13 digits.'}else if(!validEAN(u)){msg.className='bad';msg.textContent='That number is not a valid barcode. Scan again.'}else if(rows.length){const k=known(u);msg.className=k?'good':'bad';msg.textContent=k?`Matches ${label(u)}`:'IS NOT IN THE EXCEL'}};ph.oninput=()=>{p.mark.phone=ph.value;chk();set()};
+ const nt=el('textarea',{rows:2,value:p.mark.note||'',oninput(){p.mark.note=nt.value;set()}});
+ const det=el('details',{open:!!(p.mark.note||p.mark.phone)||p.mark.m==='problem'||['look'].includes(state(p))},el('summary',{textContent:'Note or phone scan'}),el('label',{className:'f'},'What you see',nt),el('label',{className:'f'},'Number from your phone scan',ph),msg);
+ if(p.codes&&!p.codes.length&&p.stripes>=25){const b=el('button',{textContent:'No barcode in this one',style:'margin-top:12px;width:100%',onclick(){p.mark.none=!p.mark.none;b.setAttribute('aria-pressed',!!p.mark.none);set()}});det.append(b)}chk();
+ d.append(im,el('div',{className:'in'},el('div',{className:'id',textContent:p.id}),el('div',{className:'fn dim',textContent:p.name}),vd,acts,det));return d}
+let zw=100;const zi=$('zoomw').firstChild;function zoom(p){zi.src=p.url;zi.alt='Picture '+p.id;zw=100;zi.style.width='100%';$('zoom').showModal()}
+$('zi').onclick=()=>{zw=Math.min(600,zw*1.5);zi.style.width=zw+'%'};$('zo').onclick=()=>{zw=Math.max(100,zw/1.5);zi.style.width=zw+'%'};$('zc').onclick=()=>$('zoom').close();$('rc').onclick=()=>$('rep').close();
+
+/* Report */
+function report(){const o=[],by=m=>pics.filter(p=>p.mark.m===m),ids=a=>a.length?a.map(p=>p.id).join(', '):'none';
+ const left=pics.filter(p=>!p.mark.m),lk=pics.filter(p=>p.mark.m!=='skip'&&['look','off'].includes(state(p)));
+ o.push('AEGIS 1.0 - BLUE WORKING REPORT','Not approved. Do not send to the customer.','',`Pictures: ${tally.said} in, ${tally.got} opened`,`Reviewed by Gary: ${pics.length-left.length} of ${pics.length}`,`Purchase orders: ${[...new Set(rep().map(r=>r.po).filter(Boolean))].join(', ')||'not listed'}`,'','BARCODES');
+ const seen=new Set();for(const r of rep()){if(seen.has(r.upc))continue;seen.add(r.upc);const a=pics.filter(p=>p.codes?.some(c=>c.code===r.upc)),v=a.filter(p=>p.mark.m==='right'),ph=pics.filter(p=>digits(p.mark.phone)===r.upc);
+  o.push(`${r.model} ${r.code} | UPC ${r.upc} | PO ${r.po||'?'}`,`  Scanner read it in: ${ids(a)}`,`  Phone scan: ${ids(ph)}`,`  Status: ${v.length?`VERIFIED (scanned and approved in ${ids(v)})`:a.length||ph.length?'READ, NOT YET APPROVED':'NOT READ'}`)}
+ o.push('','PROBLEMS GARY MARKED');by('problem').forEach(p=>o.push(`${p.id} ${p.name}: ${p.mark.note||'(no note)'}`));if(!by('problem').length)o.push('none');
+ const wn=pics.filter(p=>p.mark.note&&p.mark.m!=='problem');if(wn.length){o.push('','OTHER NOTES');wn.forEach(p=>o.push(`${p.id}: ${p.mark.note}`))}
+ o.push('','EXCEL DISAGREEMENTS',...(rowNotes().length?rowNotes():['none']));o.push('','STILL TO CLEAR',`Barcodes to check by phone: ${ids(lk)}`,`Not reviewed: ${ids(left)}`);if(problems.length)o.push('Files:',...problems.map(x=>'  '+x));
+ o.push('','Aegis reads barcodes only. It did not check printed words, prices, colors, or finish.');return o.join('\n')}
+$('mkrep').onclick=()=>{$('rept').value=report();$('cpm').textContent='';$('rep').showModal()};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('rept').value);$('cpm').textContent='Copied. Paste it to Gage.'}catch{$('rept').select();document.execCommand('copy');$('cpm').textContent='Copied, or press and hold the text to copy it.'}};
+$('save').onclick=()=>{const k=pics.filter(p=>p.mark.m!=='skip');if(!k.length)return;const a=el('a',{href:URL.createObjectURL(makeZip(k.map(p=>({name:`${p.id}_${p.name}`,data:p.data})))),download:'aegis-pictures.zip'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+$('files').onchange=async e=>{const l=[...e.target.files];await take(l);e.target.value=''};
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();take([...e.dataTransfer.files])});
+</script></body></html>
+Displaying index.html.
