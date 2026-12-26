@@ -1,6 +1,3 @@
-
-100%
-This file was shared with you. Avoid entering sensitive info or clicking links you do not recognize.
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aegis 1.0</title><meta name="robots" content="noindex"><meta name="theme-color" content="#07090d">
@@ -294,7 +291,7 @@ function draw(){$('sum').hidden=$('pics').hidden=$('bar').hidden=!pics.length&&!
  const C=$('counts');C.replaceChildren(el('p',{className:'big '+(tally.said===tally.got?'good':'bad'),textContent:`${tally.said} pictures in, ${tally.got} opened`}));
  if(books.length)C.append(el('ul',{},...books.map(b=>el('li',{textContent:b}))));if(problems.length)C.append(el('p',{className:'bad big',textContent:'Did not open or needs a look'}),el('ul',{},...problems.map(b=>el('li',{textContent:b}))));
  const seen=new Set(),U=$('upcs');U.replaceChildren();for(const r of rep()){if(seen.has(r.upc))continue;seen.add(r.upc);const inn=pics.filter(p=>p.codes?.some(c=>c.code===r.upc)),ph=pics.filter(p=>digits(p.mark.phone)===r.upc&&!inn.includes(p));
-  U.append(el('div',{className:'box'},el('div',{className:'big',textContent:[r.model,r.code].join(' ')}),el('div',{className:'num',textContent:r.upc+(r.po?`   PO ${r.po}`:'')}),el('div',{className:inn.length||ph.length?'good':'bad',textContent:inn.length||ph.length?`Read in ${[...inn.map(p=>p.id),...ph.map(p=>p.id+' (phone)')].join(', ')}`:(working?'Scanning':'NOT SEEN in any picture')})))}
+  U.append(el('div',{className:'box'},el('div',{className:'big',textContent:[r.model,r.code].join(' ')}),el('div',{className:'num',textContent:r.upc+(r.po?` PO ${r.po}`:'')}),el('div',{className:inn.length||ph.length?'good':'bad',textContent:inn.length||ph.length?`Read in ${[...inn.map(p=>p.id),...ph.map(p=>p.id+' (phone)')].join(', ')}`:(working?'Scanning':'NOT SEEN in any picture')})))}
  if(!rows.length)U.append(el('div',{className:'box',textContent:'No UPC list yet. Add the Excel files so Aegis has something to check against.'}));
  const nt=rowNotes(),X=$('xl');X.replaceChildren();if(nt.length)X.append(el('div',{className:'box'},el('p',{className:'big warn',textContent:'Excel files that disagree'}),el('ul',{},...nt.map(t=>el('li',{textContent:t})))));
  tabs();list()}
@@ -302,7 +299,7 @@ const T={all:['All',()=>true],need:['Needs you',todo],look:['Check by phone',p=>
 function tabs(){$('tabs').replaceChildren(...Object.entries(T).map(([k,[t,f]])=>{const b=el('button',{textContent:`${t} (${pics.filter(f).length})`,onclick(){tab=k;tabs();list()}});b.setAttribute('aria-pressed',tab===k);return b}))}
 function list(){const f=pics.filter(T[tab][1]);$('list').replaceChildren(...(f.length?f.map(card):[el('p',{className:'dim',textContent:'Nothing here.'})]))}
 function verdict(p){const s=state(p),v=el('div');if(s==='wait'){v.textContent='Waiting to scan';return v}
- for(const c of p.codes){const k=known(c.code);v.append(el('div',{className:'num '+(!rows.length?'':k?(c.weak?'warn':'good'):'bad'),textContent:c.code+(rows.length?(k?`  matches ${label(c.code)}`:rows.some(r=>r.upc===c.code)?`  is ${label(c.code)}, which is not in this inspection`:'  IS NOT IN THE EXCEL'):'')+(c.two&&c.own?' (two scanners agree)':'')+(c.weak&&!known(c.code)?'. Weak read, confirm with your phone':'')}))}
+ for(const c of p.codes){const k=known(c.code);v.append(el('div',{className:'num '+(!rows.length?'':k?(c.weak?'warn':'good'):'bad'),textContent:c.code+(rows.length?(k?` matches ${label(c.code)}`:rows.some(r=>r.upc===c.code)?` is ${label(c.code)}, which is not in this inspection`:' IS NOT IN THE EXCEL'):'')+(c.two&&c.own?' (two scanners agree)':'')+(c.weak&&!known(c.code)?'. Weak read, confirm with your phone':'')}))}
  if(!p.codes.length)v.append(el('div',{className:s==='look'?'warn':'dim',textContent:s==='look'?'Looks like a barcode here, but it would not read. Scan it with your phone.':'No barcode found'}));return v}
 function card(p){const d=el('article',{className:'pic '+(p.mark.m||'')}),im=el('button',{className:'im',onclick(){zoom(p)}},el('img',{src:p.url,alt:`Picture ${p.id}, ${p.name}`,loading:'lazy'}));im.setAttribute('aria-label','Enlarge picture '+p.id);const vd=el('div');vd.append(verdict(p));
  const set=()=>{marks[p.crc]=p.mark;saveMarks();d.className='pic '+(p.mark.m||'');vd.replaceChildren(verdict(p));acts.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',p.mark.m===b.dataset.m));tabs()};
@@ -314,3 +311,20 @@ function card(p){const d=el('article',{className:'pic '+(p.mark.m||'')}),im=el('
  d.append(im,el('div',{className:'in'},el('div',{className:'id',textContent:p.id}),el('div',{className:'fn dim',textContent:p.name}),vd,acts,det));return d}
 let zw=100;const zi=$('zoomw').firstChild;function zoom(p){zi.src=p.url;zi.alt='Picture '+p.id;zw=100;zi.style.width='100%';$('zoom').showModal()}
 $('zi').onclick=()=>{zw=Math.min(600,zw*1.5);zi.style.width=zw+'%'};$('zo').onclick=()=>{zw=Math.max(100,zw/1.5);zi.style.width=zw+'%'};$('zc').onclick=()=>$('zoom').close();$('rc').onclick=()=>$('rep').close();
+
+/* Report */
+function report(){const o=[],by=m=>pics.filter(p=>p.mark.m===m),ids=a=>a.length?a.map(p=>p.id).join(', '):'none';
+ const left=pics.filter(p=>!p.mark.m),lk=pics.filter(p=>p.mark.m!=='skip'&&['look','off'].includes(state(p)));
+ o.push('AEGIS 1.0 - BLUE WORKING REPORT','Not approved. Do not send to the customer.','',`Pictures: ${tally.said} in, ${tally.got} opened`,`Reviewed by Gary: ${pics.length-left.length} of ${pics.length}`,`Purchase orders: ${[...new Set(rep().map(r=>r.po).filter(Boolean))].join(', ')||'not listed'}`,'','BARCODES');
+ const seen=new Set();for(const r of rep()){if(seen.has(r.upc))continue;seen.add(r.upc);const a=pics.filter(p=>p.codes?.some(c=>c.code===r.upc)),v=a.filter(p=>p.mark.m==='right'),ph=pics.filter(p=>digits(p.mark.phone)===r.upc);
+  o.push(`${r.model} ${r.code} | UPC ${r.upc} | PO ${r.po||'?'}`,` Scanner read it in: ${ids(a)}`,` Phone scan: ${ids(ph)}`,` Status: ${v.length?`VERIFIED (scanned and approved in ${ids(v)})`:a.length||ph.length?'READ, NOT YET APPROVED':'NOT READ'}`)}
+ o.push('','PROBLEMS GARY MARKED');by('problem').forEach(p=>o.push(`${p.id} ${p.name}: ${p.mark.note||'(no note)'}`));if(!by('problem').length)o.push('none');
+ const wn=pics.filter(p=>p.mark.note&&p.mark.m!=='problem');if(wn.length){o.push('','OTHER NOTES');wn.forEach(p=>o.push(`${p.id}: ${p.mark.note}`))}
+ o.push('','EXCEL DISAGREEMENTS',...(rowNotes().length?rowNotes():['none']));o.push('','STILL TO CLEAR',`Barcodes to check by phone: ${ids(lk)}`,`Not reviewed: ${ids(left)}`);if(problems.length)o.push('Files:',...problems.map(x=>' '+x));
+ o.push('','Aegis reads barcodes only. It did not check printed words, prices, colors, or finish.');return o.join('\n')}
+$('mkrep').onclick=()=>{$('rept').value=report();$('cpm').textContent='';$('rep').showModal()};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('rept').value);$('cpm').textContent='Copied. Paste it to Gage.'}catch{$('rept').select();document.execCommand('copy');$('cpm').textContent='Copied, or press and hold the text to copy it.'}};
+$('save').onclick=()=>{const k=pics.filter(p=>p.mark.m!=='skip');if(!k.length)return;const a=el('a',{href:URL.createObjectURL(makeZip(k.map(p=>({name:`${p.id}_${p.name}`,data:p.data})))),download:'aegis-pictures.zip'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+$('files').onchange=async e=>{const l=[...e.target.files];await take(l);e.target.value=''};
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();take([...e.dataTransfer.files])});
+</script></body></html>
