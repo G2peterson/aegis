@@ -1,16 +1,4 @@
-None selected 
 
-Skip to content
-Using Gmail with screen readers
-in:sent 
-Enable desktop notifications for Gmail.
-   OK  No thanks
-Conversations
-1% of 15 GB used
-Terms · Privacy · Program Policies
-Last account activity: in 1 minute
-Currently being used in 2 other locations · Details
-index.html
 100%
 This file was shared with you. Avoid entering sensitive info or clicking links you do not recognize.
 <!DOCTYPE html>
@@ -326,21 +314,3 @@ function card(p){const d=el('article',{className:'pic '+(p.mark.m||'')}),im=el('
  d.append(im,el('div',{className:'in'},el('div',{className:'id',textContent:p.id}),el('div',{className:'fn dim',textContent:p.name}),vd,acts,det));return d}
 let zw=100;const zi=$('zoomw').firstChild;function zoom(p){zi.src=p.url;zi.alt='Picture '+p.id;zw=100;zi.style.width='100%';$('zoom').showModal()}
 $('zi').onclick=()=>{zw=Math.min(600,zw*1.5);zi.style.width=zw+'%'};$('zo').onclick=()=>{zw=Math.max(100,zw/1.5);zi.style.width=zw+'%'};$('zc').onclick=()=>$('zoom').close();$('rc').onclick=()=>$('rep').close();
-
-/* Report */
-function report(){const o=[],by=m=>pics.filter(p=>p.mark.m===m),ids=a=>a.length?a.map(p=>p.id).join(', '):'none';
- const left=pics.filter(p=>!p.mark.m),lk=pics.filter(p=>p.mark.m!=='skip'&&['look','off'].includes(state(p)));
- o.push('AEGIS 1.0 - BLUE WORKING REPORT','Not approved. Do not send to the customer.','',`Pictures: ${tally.said} in, ${tally.got} opened`,`Reviewed by Gary: ${pics.length-left.length} of ${pics.length}`,`Purchase orders: ${[...new Set(rep().map(r=>r.po).filter(Boolean))].join(', ')||'not listed'}`,'','BARCODES');
- const seen=new Set();for(const r of rep()){if(seen.has(r.upc))continue;seen.add(r.upc);const a=pics.filter(p=>p.codes?.some(c=>c.code===r.upc)),v=a.filter(p=>p.mark.m==='right'),ph=pics.filter(p=>digits(p.mark.phone)===r.upc);
-  o.push(`${r.model} ${r.code} | UPC ${r.upc} | PO ${r.po||'?'}`,`  Scanner read it in: ${ids(a)}`,`  Phone scan: ${ids(ph)}`,`  Status: ${v.length?`VERIFIED (scanned and approved in ${ids(v)})`:a.length||ph.length?'READ, NOT YET APPROVED':'NOT READ'}`)}
- o.push('','PROBLEMS GARY MARKED');by('problem').forEach(p=>o.push(`${p.id} ${p.name}: ${p.mark.note||'(no note)'}`));if(!by('problem').length)o.push('none');
- const wn=pics.filter(p=>p.mark.note&&p.mark.m!=='problem');if(wn.length){o.push('','OTHER NOTES');wn.forEach(p=>o.push(`${p.id}: ${p.mark.note}`))}
- o.push('','EXCEL DISAGREEMENTS',...(rowNotes().length?rowNotes():['none']));o.push('','STILL TO CLEAR',`Barcodes to check by phone: ${ids(lk)}`,`Not reviewed: ${ids(left)}`);if(problems.length)o.push('Files:',...problems.map(x=>'  '+x));
- o.push('','Aegis reads barcodes only. It did not check printed words, prices, colors, or finish.');return o.join('\n')}
-$('mkrep').onclick=()=>{$('rept').value=report();$('cpm').textContent='';$('rep').showModal()};
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('rept').value);$('cpm').textContent='Copied. Paste it to Gage.'}catch{$('rept').select();document.execCommand('copy');$('cpm').textContent='Copied, or press and hold the text to copy it.'}};
-$('save').onclick=()=>{const k=pics.filter(p=>p.mark.m!=='skip');if(!k.length)return;const a=el('a',{href:URL.createObjectURL(makeZip(k.map(p=>({name:`${p.id}_${p.name}`,data:p.data})))),download:'aegis-pictures.zip'});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
-$('files').onchange=async e=>{const l=[...e.target.files];await take(l);e.target.value=''};
-addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();take([...e.dataTransfer.files])});
-</script></body></html>
-Displaying index.html.
